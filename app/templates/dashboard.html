@@ -1,0 +1,921 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #07111f,
+            #0d1b2a,
+            #111827
+        );
+
+    color: white;
+
+    min-height: 100vh;
+}
+
+.main {
+    margin-left: 0;
+    padding: 0;
+}
+
+.logo {
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    padding: 0 15px;
+
+    margin-bottom: 35px;
+}
+
+.logo span {
+
+    color: #00e5ff;
+}
+
+.menu {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.menu a {
+
+    color: #aeb8c8;
+
+    text-decoration: none;
+
+    padding: 13px 15px;
+
+    border-radius: 10px;
+
+    transition: 0.25s;
+
+    font-size: 14px;
+}
+
+.menu a:hover,
+.menu a.active {
+
+    color: white;
+
+    background:
+        rgba(0,229,255,0.10);
+}
+
+.menu a.active {
+
+    color: #00e5ff;
+
+    border-left:
+        3px solid #00e5ff;
+}
+
+.logout {
+
+    position: absolute;
+
+    bottom: 25px;
+
+    left: 15px;
+    right: 15px;
+}
+
+.logout a {
+
+    display: block;
+
+    text-align: center;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    background:
+        rgba(255,60,60,0.10);
+
+    color: #ff6b6b;
+
+    text-decoration: none;
+}
+
+.main {
+
+    margin-left: 0;
+
+    padding: 25px;
+}
+
+.header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+.header h1 {
+
+    font-size: 30px;
+}
+
+.header p {
+
+    color: #8995a8;
+
+    margin-top: 7px;
+}
+
+.control-button {
+
+    background:
+        linear-gradient(
+            135deg,
+            #00bcd4,
+            #0077ff
+        );
+
+    color: white;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    font-size: 13px;
+}
+
+.status-row {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.status-card {
+
+    padding: 22px;
+
+    border-radius: 16px;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+}
+
+.status-card .icon {
+
+    font-size: 28px;
+
+    margin-bottom: 12px;
+}
+
+.status-card h3 {
+
+    color: #8995a8;
+
+    font-size: 13px;
+
+    font-weight: normal;
+
+    margin-bottom: 8px;
+}
+
+.status-card strong {
+
+    font-size: 21px;
+}
+
+.green {
+    color: #00e08a;
+}
+
+.red {
+    color: #ff5252;
+}
+
+.yellow {
+    color: #ffb000;
+}
+
+.blue {
+    color: #00cfff;
+}
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.4fr 0.8fr;
+
+    gap: 22px;
+}
+
+.panel {
+
+    background:
+        rgba(255,255,255,0.045);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    border-radius: 18px;
+
+    padding: 25px;
+}
+
+.panel h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 20px;
+}
+
+.monitor {
+
+    height: 310px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #07111f,
+            #111827
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    text-align: center;
+}
+
+.monitor-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 12px;
+}
+
+.monitor-text {
+
+    color: #8995a8;
+}
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+.stat-box {
+
+    padding: 20px;
+
+    border-radius: 13px;
+
+    background:
+        rgba(255,255,255,0.035);
+}
+
+.stat-box h4 {
+
+    color: #8995a8;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+.stat-box strong {
+
+    font-size: 27px;
+}
+
+.latest {
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    border-radius: 13px;
+
+    background:
+        rgba(255,80,80,0.06);
+
+    border-left:
+        3px solid #ff5252;
+}
+
+.latest-title {
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.latest-info {
+
+    color: #8995a8;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.quick-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-top: 22px;
+}
+
+.quick {
+
+    padding: 18px;
+
+    border-radius: 13px;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    text-decoration: none;
+
+    color: white;
+
+    transition: 0.25s;
+}
+
+.quick:hover {
+
+    transform:
+        translateY(-3px);
+
+    background:
+        rgba(0,229,255,0.08);
+}
+
+.quick-icon {
+
+    font-size: 27px;
+
+    margin-bottom: 10px;
+}
+
+.quick-title {
+
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+.quick-text {
+
+    color: #8995a8;
+
+    font-size: 12px;
+
+    margin-top: 5px;
+}
+
+@media(max-width:1000px) {
+
+    .status-row {
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .quick-grid {
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px) {
+
+    .sidebar {
+
+        width: 70px;
+    }
+
+    .logo {
+
+        font-size: 0;
+    }
+
+    .logo span {
+
+        font-size: 20px;
+    }
+
+    .menu a {
+
+        font-size: 0;
+
+        text-align: center;
+    }
+
+    .main {
+        margin-left: 0 !important;
+        padding: 14px !important;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .status-row {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+}
+
+@media(max-width:520px) {
+    .status-row {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+
+<div class="main">
+
+
+    <div class="header">
+
+        <div>
+
+            <h1>
+                SmartGuard Security Dashboard
+            </h1>
+
+            <p>
+                Welcome, {{ current_user.name }}.
+                Monitor and control your smart security system.
+            </p>
+
+        </div>
+
+
+        <a class="control-button"
+           href="{{ url_for('main.control_center') }}">
+
+            ⚙️ Control Centre
+
+        </a>
+
+    </div>
+
+
+    <!-- STATUS -->
+
+    <div class="status-row">
+
+
+        <div class="status-card">
+
+            <div class="icon">
+                📷
+            </div>
+
+            <h3>
+                Camera
+            </h3>
+
+            {% if camera_on %}
+
+                <strong class="green">
+                    ONLINE
+                </strong>
+
+            {% else %}
+
+                <strong class="red">
+                    OFFLINE
+                </strong>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="status-card">
+
+            <div class="icon">
+                🔔
+            </div>
+
+            <h3>
+                Alert System
+            </h3>
+
+            {% if alert_on %}
+
+                <strong class="green">
+                    ACTIVE
+                </strong>
+
+            {% else %}
+
+                <strong class="red">
+                    DISABLED
+                </strong>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="status-card">
+
+            <div class="icon">
+                🏠
+            </div>
+
+            <h3>
+                Security Mode
+            </h3>
+
+            {% if security_mode == "AWAY" %}
+
+                <strong class="yellow">
+                    AWAY
+                </strong>
+
+            {% else %}
+
+                <strong class="blue">
+                    HOME
+                </strong>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="status-card">
+
+            <div class="icon">
+                🎥
+            </div>
+
+            <h3>
+                Recording
+            </h3>
+
+            {% if recording_on %}
+
+                <strong class="green">
+                    ACTIVE
+                </strong>
+
+            {% else %}
+
+                <strong class="yellow">
+                    INACTIVE
+                </strong>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+
+    <div class="grid">
+
+
+        <!-- MONITOR -->
+
+        <div class="panel">
+
+            <h2>
+                📷 Monitoring Overview
+            </h2>
+
+            <div class="monitor">
+
+                <div>
+
+                    {% if camera_on %}
+
+                        <div class="monitor-icon">
+                            📹
+                        </div>
+
+                        <strong>
+                            Camera Monitoring Active
+                        </strong>
+
+                        <div class="monitor-text">
+                            Open Live Monitoring to view the camera.
+                        </div>
+
+                    {% else %}
+
+                        <div class="monitor-icon">
+                            📷
+                        </div>
+
+                        <strong>
+                            Camera is Offline
+                        </strong>
+
+                        <div class="monitor-text">
+                            Enable the camera from Control Centre.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+
+                <a class="quick"
+                   href="{{ url_for('main.camera') }}">
+
+                    <div class="quick-icon">
+                        📷
+                    </div>
+
+                    <div class="quick-title">
+                        Live Camera
+                    </div>
+
+                    <div class="quick-text">
+                        View live video
+                    </div>
+
+                </a>
+
+
+                <a class="quick"
+                   href="{{ url_for('main.history') }}">
+
+                    <div class="quick-icon">
+                        🚨
+                    </div>
+
+                    <div class="quick-title">
+                        Alert Center
+                    </div>
+
+                    <div class="quick-text">
+                        View incidents
+                    </div>
+
+                </a>
+
+
+                <a class="quick"
+                   href="{{ url_for('main.contacts') }}">
+
+                    <div class="quick-icon">
+                        👨‍👩‍👧
+                    </div>
+
+                    <div class="quick-title">
+                        Contacts
+                    </div>
+
+                    <div class="quick-text">
+                        Manage family
+                    </div>
+
+                </a>
+
+
+                <a class="quick"
+                   href="{{ url_for('main.emergency_center') }}">
+
+                    <div class="quick-icon">
+                        🆘
+                    </div>
+
+                    <div class="quick-title">
+                        Emergency
+                    </div>
+
+                    <div class="quick-text">
+                        Emergency center
+                    </div>
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="panel">
+
+            <h2>
+                📊 Security Statistics
+            </h2>
+
+
+            <div class="stats">
+
+
+                <div class="stat-box">
+
+                    <h4>
+                        Total Alerts
+                    </h4>
+
+                    <strong>
+                        {{ total_alerts }}
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <h4>
+                        New Alerts
+                    </h4>
+
+                    <strong class="red">
+                        {{ new_alerts }}
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <h4>
+                        Family Contacts
+                    </h4>
+
+                    <strong>
+                        {{ total_contacts }}
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <h4>
+                        Security Mode
+                    </h4>
+
+                    <strong class="blue">
+                        {{ security_mode }}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+            {% if latest_alert %}
+
+                <div class="latest">
+
+                    <div class="latest-title">
+
+                        🚨 Latest Detection
+
+                    </div>
+
+                    <div class="latest-info">
+
+                        Status:
+                        {{ latest_alert.status }}
+
+                        <br>
+
+                        Confidence:
+                        {% if latest_alert.confidence %}
+
+                            {{ "%.1f"|format(
+                                latest_alert.confidence * 100
+                            ) }}%
+
+                        {% else %}
+
+                            N/A
+
+                        {% endif %}
+
+                        <br>
+
+                        Detected:
+
+                        {% if latest_alert.detected_at %}
+
+                            {{ latest_alert.detected_at.strftime(
+                                "%d %b %Y, %I:%M %p"
+                            ) }}
+
+                        {% else %}
+
+                            N/A
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="latest">
+
+                    <div class="latest-title">
+
+                        🟢 No Detection Yet
+
+                    </div>
+
+                    <div class="latest-info">
+
+                        SmartGuard has not recorded
+                        a security detection yet.
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+
+</div>
+{% endblock %}

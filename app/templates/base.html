@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SmartGuard">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/static/img/icon-192.png">
+
+    <title>SmartGuard | AI Surveillance</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #020617,
+                    #0f172a,
+                    #172554
+                );
+
+            min-height: 100vh;
+
+            color: #111827;
+
+        }
+
+
+        /* ====================================================
+           LAYOUT
+           ==================================================== */
+
+        .smartguard-layout {
+
+            display: flex;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* ====================================================
+           SIDEBAR
+           ==================================================== */
+
+        .sidebar {
+
+            width: 270px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #020617,
+                    #07152f
+                );
+
+            color: white;
+
+            padding: 25px 18px;
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            overflow-y: auto;
+
+            border-right:
+                1px solid
+                rgba(255,255,255,0.08);
+
+        }
+
+
+        /* LOGO */
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 10px 10px 30px;
+
+        }
+
+
+        .brand-icon {
+
+            width: 52px;
+            height: 52px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #38bdf8
+                );
+
+            font-size: 27px;
+
+        }
+
+
+        .brand-title {
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.5px;
+
+        }
+
+
+        .brand-subtitle {
+
+            font-size: 12px;
+
+            color: #94a3b8;
+
+            margin-top: 3px;
+
+        }
+
+
+        /* ====================================================
+           NAVIGATION
+           ==================================================== */
+
+        .sidebar-nav {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+
+        }
+
+
+        .nav-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 14px 16px;
+
+            border-radius: 15px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            transition: 0.2s;
+
+        }
+
+
+        .nav-item:hover {
+
+            background:
+                rgba(
+                    59,
+                    130,
+                    246,
+                    0.15
+                );
+
+            color: white;
+
+        }
+
+
+        .nav-item.active {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #173b78,
+                    #132c5b
+                );
+
+            color: white;
+
+            border:
+                1px solid
+                rgba(
+                    59,
+                    130,
+                    246,
+                    0.4
+                );
+
+        }
+
+
+        .nav-icon {
+
+            width: 25px;
+
+            text-align: center;
+
+            font-size: 20px;
+
+        }
+
+
+        /* ====================================================
+           MAIN CONTENT
+           ==================================================== */
+
+        .main-wrapper {
+
+            margin-left: 270px;
+
+            width:
+                calc(
+                    100% - 270px
+                );
+
+            min-height: 100vh;
+
+        }
+
+
+        /* ====================================================
+           TOP BAR
+           ==================================================== */
+
+        .topbar {
+
+            height: 92px;
+
+            background:
+                rgba(
+                    2,
+                    6,
+                    23,
+                    0.85
+                );
+
+            border-bottom:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: flex-end;
+
+            padding:
+                0 35px;
+
+            gap: 15px;
+
+        }
+
+
+        .topbar-button {
+
+            border: none;
+
+            background:
+                #0f1f3d;
+
+            color: white;
+
+            padding: 12px 18px;
+
+            border-radius: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+        }
+
+
+        .topbar-button:hover {
+
+            background:
+                #18345f;
+
+        }
+
+
+        .control-center-button {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #3b82f6
+                );
+
+            color: white;
+
+            padding:
+                14px 22px;
+
+            border-radius: 14px;
+
+            text-decoration: none;
+
+            font-weight: 800;
+
+        }
+
+
+        /* ====================================================
+           PAGE CONTENT
+           ==================================================== */
+
+        .page-content {
+
+            min-height:
+                calc(
+                    100vh - 92px
+                );
+
+            padding: 30px;
+
+        }
+
+
+        /* ====================================================
+           FLASH MESSAGES / POPUP NOTIFICATIONS
+           ==================================================== */
+
+        .flash-container {
+            position: fixed;
+            top: 85px;
+            right: 25px;
+            z-index: 99999;
+            width: 380px;
+            max-width: calc(100vw - 32px);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .flash-message {
+            pointer-events: auto;
+            position: relative;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.45;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #0f172a !important;
+            color: #ffffff !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 1px rgba(255, 255, 255, 0.2);
+            animation: flashSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        @keyframes flashSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-16px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .flash-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: inherit;
+            flex: 1;
+        }
+
+        .flash-close-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: rgba(255, 255, 255, 0.85);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .flash-close-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .flash-success {
+            background: linear-gradient(135deg, #064e3b, #0f172a) !important;
+            border: 1px solid rgba(52, 211, 153, 0.5) !important;
+            border-left: 5px solid #10b981 !important;
+            color: #ecfdf5 !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(16, 185, 129, 0.25) !important;
+        }
+
+        .flash-danger, .flash-error {
+            background: linear-gradient(135deg, #7f1d1d, #0f172a) !important;
+            border: 1px solid rgba(248, 113, 113, 0.5) !important;
+            border-left: 5px solid #ef4444 !important;
+            color: #fef2f2 !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(239, 68, 68, 0.25) !important;
+        }
+
+        .flash-warning {
+            background: linear-gradient(135deg, #78350f, #0f172a) !important;
+            border: 1px solid rgba(251, 191, 36, 0.5) !important;
+            border-left: 5px solid #f59e0b !important;
+            color: #fffbeb !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(245, 158, 11, 0.25) !important;
+        }
+
+        .flash-info {
+            background: linear-gradient(135deg, #1e3a8a, #0f172a) !important;
+            border: 1px solid rgba(96, 165, 250, 0.5) !important;
+            border-left: 5px solid #3b82f6 !important;
+            color: #eff6ff !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(59, 130, 246, 0.25) !important;
+        }
+
+
+        /* ====================================================
+           RESPONSIVE
+           ==================================================== */
+
+        @media (
+            max-width: 900px
+        ) {
+
+            .sidebar {
+
+                width: 220px;
+
+            }
+
+            .main-wrapper {
+
+                margin-left: 220px;
+
+                width:
+                    calc(
+                        100% - 220px
+                    );
+
+            }
+
+        }
+
+
+        /* Mobile Hamburger & Drawer Styles */
+        .mobile-hamburger {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(15, 31, 61, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #f1f5f9;
+            font-size: 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .mobile-hamburger:hover {
+            background: #18345f;
+            border-color: #3b82f6;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.75);
+            backdrop-filter: blur(6px);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-backdrop.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .sidebar-close-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 22px;
+            cursor: pointer;
+            margin-left: auto;
+            padding: 6px;
+        }
+
+        .sidebar-close-btn:hover {
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-hamburger {
+                display: flex;
+            }
+
+            .sidebar-close-btn {
+                display: block;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 280px;
+                z-index: 999;
+                transform: translateX(-100%);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 10px 0 40px rgba(0, 0, 0, 0.7);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .smartguard-layout {
+                display: flex;
+            }
+
+            .main-wrapper {
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+
+            .topbar {
+                height: 70px;
+                padding: 0 16px;
+                justify-content: space-between;
+            }
+
+            .control-center-button {
+                padding: 10px 16px;
+                font-size: 13px;
+                border-radius: 12px;
+            }
+
+            .page-content {
+                padding: 16px !important;
+            }
+
+            .status-row, .metrics-grid, .stats-row {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 12px !important;
+            }
+
+            .grid, .two-column-layout, .split-pane {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+            }
+
+            #sgChatWidgetWindow {
+                width: calc(100vw - 32px) !important;
+                right: 16px !important;
+                bottom: 80px !important;
+                height: 480px !important;
+            }
+
+            #sgChatWidgetToggle {
+                bottom: 18px !important;
+                right: 18px !important;
+                padding: 12px 18px !important;
+                font-size: 13px !important;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .status-row, .metrics-grid, .stats-row {
+                grid-template-columns: 1fr !important;
+            }
+
+            .topbar {
+                padding: 0 12px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="smartguard-layout">
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+
+    <!-- ====================================================
+         SIDEBAR
+         ==================================================== -->
+
+    <aside class="sidebar" id="smartguardSidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🛡️
+            </div>
+
+            <div>
+
+                <div class="brand-title">
+                    SMARTGUARD
+                </div>
+
+                <div class="brand-subtitle">
+                    Security Dashboard
+                </div>
+
+            </div>
+
+            <!-- Mobile Close Drawer Button -->
+            <button class="sidebar-close-btn" onclick="toggleMobileSidebar()" aria-label="Close Navigation">✕</button>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+
+            <!-- DASHBOARD -->
+
+            <a
+                href="{{ url_for('main.dashboard') }}"
+                class="nav-item {% if request.endpoint == 'main.dashboard' or active_page == 'dashboard' %}active{% endif %}"
+            >
+
+                <span class="nav-icon">
+                    🏠
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <!-- CAMERA MANAGEMENT -->
+
+            <a
+                href="{{ url_for('main.cameras') }}"
+                class="nav-item {% if request.endpoint == 'main.cameras' or active_page == 'cameras' %}active{% endif %}"
+            >
+
+                <span class="nav-icon">
+                    📷
+                </span>
+
+                <span>
+                    Cameras
+                </span>
+
+            </a>
+
+
+            <!-- LIVE MONITORING -->
+
+            <a
+                href="{{ url_for('main.camera') }}"
+                class="nav-item {% if request.endpoint == 'main.camera' or active_page == 'camera' %}active{% endif %}"
+            >
+
+                <span class="nav-icon">
+                    📹
+                </span>
+
+                <span>
+                    Live Monitoring
+                </span>
+
+            </a>
+
+
+            <!-- ALERT CENTER -->
+
+            <a
+                href="{{ url_for('main.history') }}"
+                class="nav-item {% if request.endpoint == 'main.history' and not report_page or active_page == 'history' %}active{% endif %}"
+            >
+
+                <span class="nav-icon">
+                    🔔
+                </span>
+
+                <span>
+                    Alert Center
+                </span>
+
+            </a>
+
+
+            <!-- FAMILY & CONTACTS -->
+
+            <a
+                href="{{ url_for('main.contacts') }}"
+                class="nav-item {% if request.endpoint in ['main.contacts', 'main.family'] or active_page == 'contacts' %}active{% endif %}"
+            >
+
+                <span class="nav-icon">
+                    👥
+                </span>
+
+                <span>
+                    Family & Contacts
+                </span>
+
+            </a>
+
+
+            <!-- EMERGENCY CENTER -->
+
+            <a
+                href="{{ url_for('main.control_center') }}"
+                class="nav-item {% if request.endpoint in ['main.control_center', 'main.emergency_center'] or active_page == 'control_center' %}active{% endif %}"
+            >
+
+                <span class="nav-icon">
+                    🛡️
+                </span>
+
+                <span>
+                    Emergency Center
+                </span>
+
+            </a>
+
+
+            <!-- REPORTS -->
+
+            <a
+                href="{{ url_for('main.reports') }}"
+                class="nav-item {% if request.endpoint == 'main.reports' or report_page or active_page == 'reports' %}active{% endif %}"
+            >
+
+                <span class="nav-icon">
+                    📊
+                </span>
+
+                <span>
+                    Reports
+                </span>
+
+            </a>
+
+
+            <!-- SETTINGS -->
+
+            <a
+                href="{{ url_for('main.settings') }}"
+                class="nav-item {% if request.endpoint == 'main.settings' or active_page == 'settings' %}active{% endif %}"
+            >
+
+                <span class="nav-icon">
+                    ⚙️
+                </span>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+
+            <!-- AI ASSISTANT -->
+
+            <a
+                href="{{ url_for('main.assistant') }}"
+                class="nav-item {% if request.endpoint == 'main.assistant' or active_page == 'assistant' %}active{% endif %}"
+            >
+
+                <span class="nav-icon">
+                    🤖
+                </span>
+
+                <span>
+                    AI Assistant
+                </span>
+
+            </a>
+
+
+            <!-- DOWNLOAD MOBILE APP -->
+
+            <a
+                href="{{ url_for('main.download_apk') }}"
+                class="nav-item"
+                style="margin-top:15px; background: linear-gradient(135deg, rgba(37,99,235,0.22), rgba(6,182,212,0.18)); border: 1px solid rgba(59,130,246,0.4); color: #38bdf8;"
+                download="SmartGuard.apk"
+            >
+
+                <span class="nav-icon">
+                    📱
+                </span>
+
+                <span>
+                    Download App (APK)
+                </span>
+
+            </a>
+
+
+            <!-- LOGOUT -->
+
+            <a
+                href="{{ url_for('main.logout') }}"
+                class="nav-item"
+                style="margin-top:10px;"
+            >
+
+                <span class="nav-icon">
+                    🚪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+    </aside>
+
+
+    <!-- ====================================================
+         MAIN AREA
+         ==================================================== -->
+
+    <div class="main-wrapper">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <button class="mobile-hamburger" onclick="toggleMobileSidebar()" aria-label="Open Navigation">
+                ☰
+            </button>
+
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <a
+                    href="{{ url_for('main.download_apk') }}"
+                    class="topbar-button"
+                    style="background: rgba(30, 58, 138, 0.6); border: 1px solid rgba(59, 130, 246, 0.4); display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-radius: 12px; font-size: 13px; text-decoration: none;"
+                    title="Download SmartGuard Android App"
+                    download="SmartGuard.apk"
+                >
+                    <span>📱</span>
+                    <span>Download App</span>
+                </a>
+
+                <a
+                    href="{{ url_for('main.control_center') }}"
+                    class="control-center-button"
+                >
+                    ⚙️ Control Center
+                </a>
+            </div>
+
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+        <div class="flash-container" id="sgFlashContainer">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}" role="alert">
+                            <div class="flash-content">
+                                <span class="flash-icon" style="font-size: 18px; line-height: 1;">
+                                    {% if category == 'success' %}✅
+                                    {% elif category == 'danger' or category == 'error' %}⚠️
+                                    {% elif category == 'warning' %}⚡
+                                    {% else %}ℹ️{% endif %}
+                                </span>
+                                <span>{{ message }}</span>
+                            </div>
+                            <button type="button" class="flash-close-btn" onclick="dismissFlashMessage(this)" aria-label="Close">&times;</button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+
+        <!-- PAGE -->
+
+        <main class="page-content">
+
+            {% block content %}
+
+            {% endblock %}
+
+        </main>
+
+
+    </div>
+
+
+</div>
+
+<!-- FLOATING AI SECURITY ASSISTANT CHATBOT WIDGET -->
+<div id="sgChatWidgetToggle" onclick="toggleSgChatWidget()" style="position: fixed; bottom: 25px; right: 25px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; border: 1px solid rgba(255,255,255,0.2); padding: 14px 22px; border-radius: 30px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 30px rgba(59,130,246,0.5); z-index: 9999; display: flex; align-items: center; gap: 10px; transition: transform 0.2s;">
+    <span style="font-size: 20px;">💬</span>
+    <span>AI Assistant</span>
+</div>
+
+<div id="sgChatWidgetWindow" style="display: none; position: fixed; bottom: 90px; right: 25px; width: 380px; height: 520px; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(16px); border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); z-index: 9999; flex-direction: column; overflow: hidden;">
+    <div style="background: linear-gradient(135deg, #1e293b, #0f172a); padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 22px;">🤖</span>
+            <div>
+                <div style="font-weight: 800; font-size: 15px; color: white;">SmartGuard AI Assistant</div>
+                <div style="font-size: 11px; color: #4ade80;">● Online & Monitoring</div>
+            </div>
+        </div>
+        <span onclick="toggleSgChatWidget()" style="cursor: pointer; color: #94a3b8; font-weight: bold; font-size: 18px;">✕</span>
+    </div>
+
+    <div id="sgWidgetMessages" style="flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;">
+        <div style="align-self: flex-start; background: rgba(30, 41, 59, 0.9); color: #f1f5f9; padding: 12px 15px; border-radius: 14px; border-bottom-left-radius: 4px; font-size: 13px; line-height: 1.5; border: 1px solid rgba(255,255,255,0.08);">
+            👋 Hi Administrator! Ask me anything about cameras, detection models, alerts, or system status.
+        </div>
+    </div>
+
+    <div style="padding: 10px 14px; background: rgba(2,6,23,0.7); border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 8px;">
+        <input type="text" id="sgWidgetInput" placeholder="Type your question..." onkeypress="if(event.key==='Enter') sendSgWidgetMsg()" style="flex: 1; background: rgba(15,23,42,0.9); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 10px 14px; border-radius: 10px; font-size: 13px; outline: none;">
+        <button onclick="sendSgWidgetMsg()" style="background: #3b82f6; color: white; border: none; padding: 0 16px; border-radius: 10px; font-weight: bold; cursor: pointer;">➤</button>
+    </div>
+</div>
+
+<script>
+    function toggleSgChatWidget() {
+        const win = document.getElementById('sgChatWidgetWindow');
+        win.style.display = (win.style.display === 'none' || !win.style.display) ? 'flex' : 'none';
+    }
+
+    function sendSgWidgetMsg() {
+        const input = document.getElementById('sgWidgetInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const container = document.getElementById('sgWidgetMessages');
+        const userDiv = document.createElement('div');
+        userDiv.style.cssText = 'align-self: flex-end; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; padding: 10px 14px; border-radius: 14px; border-bottom-right-radius: 4px; font-size: 13px; max-width: 85%;';
+        userDiv.textContent = text;
+        container.appendChild(userDiv);
+
+        input.value = '';
+        container.scrollTop = container.scrollHeight;
+
+        fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text })
+        })
+        .then(r => r.json())
+        .then(d => {
+            const aiDiv = document.createElement('div');
+            aiDiv.style.cssText = 'align-self: flex-start; background: rgba(30, 41, 59, 0.9); color: #f1f5f9; padding: 12px 15px; border-radius: 14px; border-bottom-left-radius: 4px; font-size: 13px; line-height: 1.5; border: 1px solid rgba(255,255,255,0.08); max-width: 85%;';
+            aiDiv.innerHTML = (d.response || 'No response').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+            container.appendChild(aiDiv);
+            container.scrollTop = container.scrollHeight;
+        });
+    }
+
+    function toggleMobileSidebar() {
+        const sidebar = document.getElementById('smartguardSidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        if (sidebar && backdrop) {
+            const isOpen = sidebar.classList.toggle('mobile-open');
+            backdrop.classList.toggle('active', isOpen);
+        }
+    }
+
+    // Instantly abort video streams when user clicks any link in menu to prevent navigation freezing
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                var streamImgs = document.querySelectorAll('img[src*="/video"]');
+                streamImgs.forEach(function(img) {
+                    try { img.src = ''; } catch(e) {}
+                });
+            });
+        });
+    });
+    window.addEventListener('beforeunload', function() {
+        var streamImgs = document.querySelectorAll('img[src*="/video"]');
+        streamImgs.forEach(function(img) {
+            try { img.src = ''; } catch(e) {}
+        });
+    });
+
+    // Register PWA Service Worker
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('/sw.js').catch(function(err) {
+                console.log('SW registration error:', err);
+            });
+        });
+    }
+
+    // Flash Message Dismiss & Auto-Teardown
+    function dismissFlashMessage(btn) {
+        const msg = btn ? btn.closest('.flash-message') : null;
+        if (msg) {
+            msg.style.opacity = '0';
+            msg.style.transform = 'translateY(-12px) scale(0.95)';
+            setTimeout(() => { if (msg.parentNode) msg.remove(); }, 350);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const flashes = document.querySelectorAll('.flash-message');
+        flashes.forEach(function(flash) {
+            setTimeout(function() {
+                if (flash && flash.parentNode) {
+                    flash.style.opacity = '0';
+                    flash.style.transform = 'translateY(-12px) scale(0.95)';
+                    setTimeout(() => { if (flash.parentNode) flash.remove(); }, 350);
+                }
+            }, 5500);
+        });
+    });
+</script>
+
+</body>
+
+</html>

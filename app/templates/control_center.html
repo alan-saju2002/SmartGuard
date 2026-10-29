@@ -1,0 +1,900 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #07111f,
+            #0d1b2a,
+            #111827
+        );
+
+    color: white;
+
+    min-height: 100vh;
+}
+
+.main {
+    margin-left: 0;
+    padding: 0;
+}
+
+.logo {
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    padding: 0 15px;
+
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #00e5ff;
+}
+
+.menu {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.menu a {
+
+    color: #aeb8c8;
+
+    text-decoration: none;
+
+    padding: 13px 15px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+}
+
+.menu a:hover,
+.menu a.active {
+
+    background:
+        rgba(0,229,255,0.10);
+
+    color: white;
+}
+
+.menu a.active {
+
+    color: #00e5ff;
+
+    border-left:
+        3px solid #00e5ff;
+}
+
+.logout {
+
+    position: absolute;
+
+    bottom: 25px;
+
+    left: 15px;
+    right: 15px;
+}
+
+.logout a {
+
+    display: block;
+
+    text-align: center;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    background:
+        rgba(255,60,60,0.10);
+
+    color: #ff6b6b;
+
+    text-decoration: none;
+}
+
+.main {
+
+    margin-left: 250px;
+
+    padding: 30px;
+}
+
+.header {
+
+    margin-bottom: 28px;
+}
+
+.header h1 {
+
+    font-size: 30px;
+}
+
+.header p {
+
+    color: #8995a8;
+
+    margin-top: 7px;
+}
+
+.mode-card {
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,229,255,0.08),
+            rgba(0,102,255,0.04)
+        );
+
+    border:
+        1px solid
+        rgba(0,229,255,0.16);
+
+    margin-bottom: 22px;
+}
+
+.mode-card h2 {
+
+    margin-bottom: 8px;
+}
+
+.mode-card p {
+
+    color: #8995a8;
+
+    font-size: 13px;
+}
+
+.mode-buttons {
+
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+button {
+
+    border: none;
+
+    cursor: pointer;
+
+    color: white;
+
+    padding: 14px 25px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    font-size: 13px;
+}
+
+.home {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0066ff,
+            #0044bb
+        );
+}
+
+.away {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9800,
+            #ef6c00
+        );
+}
+
+.control-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 18px;
+}
+
+.control-card {
+
+    background:
+        rgba(255,255,255,0.045);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    border-radius: 17px;
+
+    padding: 25px;
+}
+
+.icon {
+
+    font-size: 35px;
+
+    margin-bottom: 15px;
+}
+
+.control-card h3 {
+
+    margin-bottom: 8px;
+}
+
+.control-card p {
+
+    color: #8995a8;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    min-height: 42px;
+}
+
+.control-status {
+
+    margin: 15px 0;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+.on {
+
+    color: #00e08a;
+}
+
+.off {
+
+    color: #ff5252;
+}
+
+.warning {
+
+    color: #ffb000;
+}
+
+.blue {
+
+    color: #00cfff;
+}
+
+.green-button {
+
+    width: 100%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00a86b,
+            #008c5a
+        );
+}
+
+.red-button {
+
+    width: 100%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff5252,
+            #c62828
+        );
+}
+
+.info-button {
+
+    width: 100%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0066ff,
+            #0044bb
+        );
+}
+
+.alert {
+
+    padding: 13px 17px;
+
+    border-radius: 10px;
+
+    margin-bottom: 18px;
+
+    font-size: 13px;
+}
+
+.alert.success {
+
+    background:
+        rgba(0,220,130,0.10);
+
+    color: #00e08a;
+}
+
+.alert.danger {
+
+    background:
+        rgba(255,60,60,0.10);
+
+    color: #ff6b6b;
+}
+
+.alert.warning {
+
+    background:
+        rgba(255,176,0,0.10);
+
+    color: #ffb000;
+}
+
+.alert.info {
+
+    background:
+        rgba(0,207,255,0.10);
+
+    color: #00cfff;
+}
+
+@media(max-width:950px) {
+
+    .control-grid {
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px) {
+
+    .sidebar {
+
+        width: 70px;
+    }
+
+    .logo {
+
+        font-size: 0;
+    }
+
+    .logo span {
+
+        font-size: 20px;
+    }
+
+    .menu a {
+
+        font-size: 0;
+
+        text-align: center;
+    }
+
+    .main {
+
+        margin-left: 70px;
+
+        padding: 20px;
+    }
+
+    .control-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .mode-buttons {
+
+        flex-direction: column;
+    }
+}
+
+</style>
+
+<div class="main">
+
+
+    <div class="header">
+
+        <h1>
+            Control Centre
+        </h1>
+
+        <p>
+            Control SmartGuard security and monitoring functions.
+        </p>
+
+    </div>
+
+
+    {% with messages = get_flashed_messages(
+        with_categories=true
+    ) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert {{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- SECURITY MODE -->
+
+    <div class="mode-card">
+
+        <h2>
+
+            🏠 Security Mode:
+
+            {% if security_mode == "AWAY" %}
+
+                <span class="warning">
+                    AWAY
+                </span>
+
+            {% else %}
+
+                <span class="blue">
+                    HOME
+                </span>
+
+            {% endif %}
+
+        </h2>
+
+
+        <p>
+
+            HOME mode keeps the security monitoring system
+            disabled. AWAY mode activates camera monitoring
+            and the alert system.
+
+        </p>
+
+
+        <div class="mode-buttons">
+
+
+            <form method="POST">
+
+                <input
+                    type="hidden"
+                    name="action"
+                    value="home_mode"
+                >
+
+                <button
+                    class="home"
+                    type="submit">
+
+                    🏠 Activate HOME Mode
+
+                </button>
+
+            </form>
+
+
+            <form method="POST">
+
+                <input
+                    type="hidden"
+                    name="action"
+                    value="away_mode"
+                >
+
+                <button
+                    class="away"
+                    type="submit">
+
+                    🛡️ Activate AWAY Mode
+
+                </button>
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTROLS -->
+
+    <div class="control-grid">
+
+
+        <!-- CAMERA -->
+
+        <div class="control-card">
+
+            <div class="icon">
+                📷
+            </div>
+
+            <h3>
+                Camera Control
+            </h3>
+
+            <p>
+                Start or stop the connected surveillance camera.
+            </p>
+
+
+            {% if camera_on %}
+
+                <div class="control-status on">
+
+                    ● CAMERA ONLINE
+
+                </div>
+
+
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="camera_off"
+                    >
+
+                    <button
+                        class="red-button"
+                        type="submit">
+
+                        ■ Turn Camera OFF
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <div class="control-status off">
+
+                    ● CAMERA OFFLINE
+
+                </div>
+
+
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="camera_on"
+                    >
+
+                    <button
+                        class="green-button"
+                        type="submit">
+
+                        ▶ Turn Camera ON
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ALERT -->
+
+        <div class="control-card">
+
+            <div class="icon">
+                🔔
+            </div>
+
+            <h3>
+                Alert System
+            </h3>
+
+            <p>
+                Enable or disable automatic security alerts.
+            </p>
+
+
+            {% if alert_on %}
+
+                <div class="control-status on">
+
+                    ● ALERTS ACTIVE
+
+                </div>
+
+
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="alert_off"
+                    >
+
+                    <button
+                        class="red-button"
+                        type="submit">
+
+                        🔕 Disable Alerts
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <div class="control-status off">
+
+                    ● ALERTS DISABLED
+
+                </div>
+
+
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="alert_on"
+                    >
+
+                    <button
+                        class="green-button"
+                        type="submit">
+
+                        🔔 Enable Alerts
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- RECORDING -->
+
+        <div class="control-card">
+
+            <div class="icon">
+                🎥
+            </div>
+
+            <h3>
+                Recording
+            </h3>
+
+            <p>
+                Control the recording state of the surveillance system.
+            </p>
+
+
+            {% if recording_on %}
+
+                <div class="control-status on">
+
+                    ● RECORDING ACTIVE
+
+                </div>
+
+
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="recording_off"
+                    >
+
+                    <button
+                        class="red-button"
+                        type="submit">
+
+                        ■ Stop Recording
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <div class="control-status warning">
+
+                    ● RECORDING INACTIVE
+
+                </div>
+
+
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="recording_on"
+                    >
+
+                    <button
+                        class="green-button"
+                        type="submit">
+
+                        ● Start Recording
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- EMERGENCY -->
+
+        <div class="control-card">
+
+            <div class="icon">
+                🆘
+            </div>
+
+            <h3>
+                Emergency Center
+            </h3>
+
+            <p>
+                Monitor emergency contacts and recent security incidents.
+            </p>
+
+
+            <div class="control-status warning">
+
+                ● EMERGENCY READY
+
+            </div>
+
+
+            <a href="{{ url_for('main.emergency_center') }}">
+
+                <button
+                    class="info-button"
+                    type="button">
+
+                    🆘 Open Emergency Center
+
+                </button>
+
+            </a>
+
+        </div>
+
+
+        <!-- CONTACTS -->
+
+        <div class="control-card">
+
+            <div class="icon">
+                👨‍👩‍👧
+            </div>
+
+            <h3>
+                Family Contacts
+            </h3>
+
+            <p>
+                Manage emergency contacts and call alert settings.
+            </p>
+
+
+            <div class="control-status blue">
+
+                ● CONTACT MANAGEMENT
+
+            </div>
+
+
+            <a href="{{ url_for('main.contacts') }}">
+
+                <button
+                    class="info-button"
+                    type="button">
+
+                    👨‍👩‍👧 Manage Contacts
+
+                </button>
+
+            </a>
+
+        </div>
+
+
+        <!-- LIVE MONITORING -->
+
+        <div class="control-card">
+
+            <div class="icon">
+                📹
+            </div>
+
+            <h3>
+                Live Monitoring
+            </h3>
+
+            <p>
+                Open the real-time camera and AI detection screen.
+            </p>
+
+
+            <div class="control-status blue">
+
+                ● AI MONITORING
+
+            </div>
+
+
+            <a href="{{ url_for('main.camera') }}">
+
+                <button
+                    class="info-button"
+                    type="button">
+
+                    📹 Open Live Monitoring
+
+                </button>
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+{% endblock %}

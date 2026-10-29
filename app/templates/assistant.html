@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .header-bar {
+        display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;
+        background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 20px 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .header-title h1 {
+        font-size: 26px; font-weight: 800; background: linear-gradient(135deg, #ffffff, #94a3b8);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px;
+    }
+    .header-title p { color: #94a3b8; font-size: 14px; }
+    .chat-container {
+        display: flex; flex-direction: column; background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); overflow: hidden; height: 620px;
+    }
+    .chat-messages {
+        flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px;
+    }
+    .message-bubble {
+        max-width: 80%; padding: 14px 18px; border-radius: 16px; font-size: 14px; line-height: 1.6;
+    }
+    .user-bubble {
+        align-self: flex-end; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white;
+        border-bottom-right-radius: 4px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+    .ai-bubble {
+        align-self: flex-start; background: rgba(30, 41, 59, 0.9); color: #f1f5f9;
+        border: 1px solid rgba(255, 255, 255, 0.1); border-bottom-left-radius: 4px;
+    }
+    .quick-prompts {
+        display: flex; gap: 10px; flex-wrap: wrap; padding: 12px 25px; background: rgba(2, 6, 23, 0.5);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .prompt-chip {
+        background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #93c5fd;
+        padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .prompt-chip:hover { background: rgba(59, 130, 246, 0.35); color: white; }
+    .chat-input-area {
+        display: flex; gap: 12px; padding: 18px 25px; background: rgba(2, 6, 23, 0.7);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .chat-input {
+        flex: 1; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255, 255, 255, 0.15);
+        color: white; padding: 14px 18px; border-radius: 12px; font-size: 14px; outline: none; transition: border 0.2s;
+    }
+    .chat-input:focus { border-color: #3b82f6; }
+    .btn-send {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; border: none;
+        padding: 0 24px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;
+        display: flex; align-items: center; gap: 8px; font-size: 14px;
+    }
+    .btn-send:hover { background: linear-gradient(135deg, #2563eb, #1e40af); }
+</style>
+
+<div class="header-bar">
+    <div class="header-title">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <h1 style="margin:0;">🤖 SmartGuard AI Security Assistant</h1>
+            {% if gemini_active %}
+                <span style="background:linear-gradient(135deg, #3b82f6, #8b5cf6); padding:4px 12px; border-radius:20px; font-size:12px; color:white; font-weight:bold; box-shadow:0 0 12px rgba(139,92,246,0.5);">✨ Gemini AI Engine Active</span>
+            {% else %}
+                <a href="{{ url_for('main.settings') }}" style="background:rgba(59,130,246,0.2); border:1px solid rgba(59,130,246,0.4); padding:4px 12px; border-radius:20px; font-size:12px; color:#60a5fa; font-weight:bold; text-decoration:none;">⚙️ Configure Gemini API Key</a>
+            {% endif %}
+        </div>
+        <p style="margin-top:4px;">Ask system, camera, emergency contact, location, and alert questions powered by Google Gemini AI.</p>
+    </div>
+</div>
+
+<div class="chat-container">
+    <div class="chat-messages" id="chatMessages">
+        <div class="message-bubble ai-bubble">
+            👋 Hello Administrator! I am your <strong>SmartGuard AI Security Assistant</strong> {% if gemini_active %}<em>(Powered by Google Gemini AI)</em>{% endif %}.<br><br>
+            I have full context on your premises location (<strong>{{ admin_location or 'Central District' }}</strong>), registered camera streams, detection algorithms, WhatsApp/Email alert credentials, and emergency response stations.<br><br>
+            How can I assist you with your security surveillance today?
+        </div>
+    </div>
+
+    <div class="quick-prompts">
+        <div class="prompt-chip" onclick="sendPrompt('System status & metrics')">📊 Check System Status</div>
+        <div class="prompt-chip" onclick="sendPrompt('How does Elderly Care & Sudden Fall detection work?')">👵 Elderly Fall & Collapse Alert</div>
+        <div class="prompt-chip" onclick="sendPrompt('What are the emergency stations for my location?')">📍 Local Emergency Stations</div>
+        <div class="prompt-chip" onclick="sendPrompt('How do I setup WhatsApp alerts?')">💬 WhatsApp Setup</div>
+        <div class="prompt-chip" onclick="sendPrompt('How do I setup Email alerts?')">📧 Email Setup</div>
+        <div class="prompt-chip" onclick="sendPrompt('How does Fire & Person detection work?')">🤖 AI Detectors</div>
+    </div>
+
+    <div class="chat-input-area">
+        <input type="text" id="userInput" class="chat-input" placeholder="Ask any question about SmartGuard security, alerts, cameras..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()" class="btn-send">
+            <span>Send</span> <span>➤</span>
+        </button>
+    </div>
+</div>
+
+<script>
+    function handleKeyPress(e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    }
+
+    function sendPrompt(text) {
+        document.getElementById('userInput').value = text;
+        sendMessage();
+    }
+
+    function formatMarkdown(text) {
+        let formatted = text
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em>$1</em>')
+            .replace(/`([^`]+)`/g, '<code style="background:rgba(255,255,255,0.1); padding:2px 6px; border-radius:4px; color:#93c5fd;">$1</code>')
+            .replace(/\n/g, '<br>');
+        return formatted;
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('userInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const container = document.getElementById('chatMessages');
+
+        // Append user message
+        const userDiv = document.createElement('div');
+        userDiv.className = 'message-bubble user-bubble';
+        userDiv.textContent = text;
+        container.appendChild(userDiv);
+
+        input.value = '';
+        container.scrollTop = container.scrollHeight;
+
+        // Append typing indicator
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message-bubble ai-bubble';
+        typingDiv.id = 'typingIndicator';
+        typingDiv.innerHTML = '🤖 <em>Analyzing security context...</em>';
+        container.appendChild(typingDiv);
+        container.scrollTop = container.scrollHeight;
+
+        // Fetch AI Response from /api/chat
+        fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text })
+        })
+        .then(res => res.json())
+        .then(data => {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+
+            const aiDiv = document.createElement('div');
+            aiDiv.className = 'message-bubble ai-bubble';
+            let badge = data.gemini_active ? '<div style="margin-bottom:8px;"><span style="background:linear-gradient(135deg, #3b82f6, #8b5cf6); padding:3px 10px; border-radius:12px; font-size:11px; color:white; font-weight:bold;">✨ Gemini 1.5 Flash AI</span></div>' : '';
+            aiDiv.innerHTML = badge + formatMarkdown(data.response || 'Sorry, I encountered an error processing your query.');
+            container.appendChild(aiDiv);
+            container.scrollTop = container.scrollHeight;
+        })
+        .catch(err => {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+
+            const aiDiv = document.createElement('div');
+            aiDiv.className = 'message-bubble ai-bubble';
+            aiDiv.innerHTML = '⚠️ Connection error. Please verify your server is running.';
+            container.appendChild(aiDiv);
+            container.scrollTop = container.scrollHeight;
+        });
+    }
+</script>
+{% endblock %}

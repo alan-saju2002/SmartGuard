@@ -1,0 +1,572 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #172554;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .checkbox-row input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .save-button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-button:hover {
+            background: #1d4ed8;
+        }
+
+        .contact {
+            border: 1px solid #e5e7eb;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
+        .contact-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #172554;
+        }
+
+        .contact-info {
+            margin-top: 10px;
+            line-height: 1.8;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .action-button {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .call {
+            background: #16a34a;
+        }
+
+        .call:hover {
+            background: #15803d;
+        }
+
+        .toggle {
+            background: #f59e0b;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .alert {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .success {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.9), rgba(15, 23, 42, 0.95)) !important;
+            border: 1px solid rgba(52, 211, 153, 0.5) !important;
+            color: #ecfdf5 !important;
+        }
+
+        .danger {
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.9), rgba(15, 23, 42, 0.95)) !important;
+            border: 1px solid rgba(248, 113, 113, 0.5) !important;
+            color: #fef2f2 !important;
+        }
+
+        .warning {
+            background: linear-gradient(135deg, rgba(120, 53, 15, 0.9), rgba(15, 23, 42, 0.95)) !important;
+            border: 1px solid rgba(251, 191, 36, 0.5) !important;
+            color: #fffbeb !important;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                width: 94%;
+            }
+
+            .contact-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('main.dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <div class="header">
+        <h1>👨‍👩‍👧 Family & Contacts</h1>
+        <p>Manage emergency contacts and call alerts.</p>
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- ADD CONTACT -->
+
+    <div class="card">
+
+        <h2>➕ Add Emergency Contact</h2>
+
+        <form
+            method="POST"
+            action="{{ url_for('main.contacts') }}"
+        >
+
+            <div class="form-group">
+
+                <label for="name">
+                    Contact Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter contact name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="phone">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="+919876543210"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address (Optional)
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="contact@example.com"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="relationship">
+                    Relationship
+                </label>
+
+                <select
+                    id="relationship"
+                    name="relationship"
+                >
+
+                    <option value="">
+                        Select relationship
+                    </option>
+
+                    <option value="Father">
+                        Father
+                    </option>
+
+                    <option value="Mother">
+                        Mother
+                    </option>
+
+                    <option value="Brother">
+                        Brother
+                    </option>
+
+                    <option value="Sister">
+                        Sister
+                    </option>
+
+                    <option value="Friend">
+                        Friend
+                    </option>
+
+                    <option value="Relative">
+                        Relative
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="checkbox-row">
+
+                <input
+                    type="checkbox"
+                    id="call_alert_enabled"
+                    name="call_alert_enabled"
+                    checked
+                >
+
+                <label for="call_alert_enabled">
+                    Enable automatic call alerts
+                </label>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="save-button"
+            >
+                💾 Save Contact
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- EMERGENCY BROADCAST TO ALL CONTACTS -->
+    <div class="card" style="border: 2px solid #2563eb; background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 12px;">
+            <div>
+                <h2 style="margin: 0; color: #1e3a8a; display: flex; align-items: center; gap: 8px;">
+                    📢 Broadcast Security Alert to ALL Family Members
+                </h2>
+                <p style="margin: 6px 0 0; color: #4b5563; font-size: 14px;">
+                    Send an immediate security notification to <strong>every saved contact</strong> in your family list at once.
+                </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <form method="POST" action="{{ url_for('main.broadcast_whatsapp') }}" onsubmit="return confirm('Send WhatsApp emergency alert to ALL saved family contacts?');">
+                    <button type="submit" class="action-button" style="background: #25D366; font-size: 14px; padding: 11px 18px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(37,211,102,0.3); border: none; border-radius: 10px; cursor: pointer; color: white; font-weight: bold;">
+                        <span>💬</span> Broadcast WhatsApp to ALL
+                    </button>
+                </form>
+                <form method="POST" action="{{ url_for('main.broadcast_email') }}" onsubmit="return confirm('Send email alert to ALL registered contacts?');">
+                    <button type="submit" class="action-button" style="background: #2563eb; font-size: 14px; padding: 11px 18px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(37,99,235,0.3); border: none; border-radius: 10px; cursor: pointer; color: white; font-weight: bold;">
+                        <span>✉️</span> Broadcast Email to ALL
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 8px; font-size: 13.5px; color: #1e3a8a; margin-top: 10px; line-height: 1.6;">
+            <strong>ℹ️ How Multi-Contact Alerts Work in SmartGuard:</strong><br>
+            • <strong>Live Camera AI Detection:</strong> Automatically notifies <em>all saved family contacts</em> simultaneously whenever motion or a person is detected.<br>
+            • <strong>Meta Sandbox Restriction:</strong> In Meta WhatsApp Cloud API development mode, Meta requires recipient phone numbers to be verified in your Meta Developer Console <em>"To" list</em>. For any unverified number, 1-click Web WhatsApp direct dispatch is provided instantly.
+        </div>
+    </div>
+
+
+    <!-- REGISTERED CONTACTS -->
+
+    <div class="card">
+
+        <h2>📋 Registered Contacts</h2>
+
+
+        {% if contacts %}
+
+            {% for contact in contacts %}
+
+                <div class="contact">
+
+                    <div class="contact-header">
+
+                        <div>
+
+                            <div class="contact-name">
+                                {{ contact.name }}
+                            </div>
+
+                            <div class="contact-info">
+
+                                📞 {{ contact.phone }}
+
+                                {% if contact.email %}
+                                    <br>
+                                    ✉️ {{ contact.email }}
+                                {% endif %}
+
+                                {% if contact.relationship %}
+                                    <br>
+                                    👤 {{ contact.relationship }}
+                                {% endif %}
+
+                                <br>
+
+                                {% if contact.call_alert_enabled %}
+
+                                    🟢 Call Alert:
+                                    <strong>Enabled</strong>
+
+                                {% else %}
+
+                                    🔴 Call Alert:
+                                    <strong>Disabled</strong>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="actions">
+
+                        <!-- TRIAL MESSAGE -->
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'main.test_contact_message',
+                                contact_id=contact.id
+                            ) }}"
+                        >
+                            <button
+                                type="submit"
+                                class="action-button"
+                                style="background: #25d366;"
+                            >
+                                💬 Trial Message
+                            </button>
+                        </form>
+
+                        <!-- TRIAL EMAIL -->
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'main.test_contact_email',
+                                contact_id=contact.id
+                            ) }}"
+                        >
+                            <button
+                                type="submit"
+                                class="action-button"
+                                style="background: #3b82f6;"
+                            >
+                                📧 Trial Email
+                            </button>
+                        </form>
+
+
+                        <!-- TOGGLE -->
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'main.toggle_contact',
+                                contact_id=contact.id
+                            ) }}"
+                        >
+
+                            <button
+                                type="submit"
+                                class="action-button toggle"
+                            >
+                                🔔 Toggle Alert
+                            </button>
+
+                        </form>
+
+
+                        <!-- DELETE -->
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'main.delete_contact',
+                                contact_id=contact.id
+                            ) }}"
+                        >
+
+                            <button
+                                type="submit"
+                                class="action-button delete"
+                            >
+                                🗑 Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+
+                <p>📭 No contacts saved yet.</p>
+
+                <p>
+                    Add your first emergency contact using
+                    the form above.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

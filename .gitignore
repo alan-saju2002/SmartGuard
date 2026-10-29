@@ -1,0 +1,40 @@
+# Environment & Secrets
+.env
+*.env
+local.properties
+
+# Python
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+*.db
+instance/
+
+# Cloudflare & Binaries
+cloudflared.exe
+*.exe
+
+# Media & Uploads
+captured_images/
+uploaded_videos/
+report_screens/
+
+# Android build outputs
+android_app/.gradle/
+android_app/build/
+android_app/app/build/
+android_app/local.properties
+android_app/*.apk
+android_app/.idea/
+android_app/*.iml
+
+# IDE & OS
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,514 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .summary-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 15px;
+            color: #6b7280;
+        }
+
+        .summary-card .number {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .table-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f3f4f6;
+            padding: 14px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: middle;
+        }
+
+        .snapshot {
+            width: 130px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #111827;
+        }
+
+        .no-image {
+            width: 130px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e5e7eb;
+            color: #6b7280;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .new {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .resolved {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .unknown {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .confidence {
+            font-weight: bold;
+        }
+
+        .resolve-button {
+            border: none;
+            background: #16a34a;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 800px) {
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            th,
+            td {
+                font-size: 12px;
+            }
+
+            .snapshot,
+            .no-image {
+                width: 100px;
+                height: 70px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <div class="header">
+
+        {% if report_page %}
+
+            <h1>
+                SmartGuard Reports
+            </h1>
+
+            <p>
+                Security detection and incident report
+            </p>
+
+        {% else %}
+
+            <h1>
+                Alert History
+            </h1>
+
+            <p>
+                Previous SmartGuard security detections
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         SUMMARY
+         ===================================================== -->
+
+    <div class="summary">
+
+        <div class="summary-card">
+
+            <h3>
+                TOTAL ALERTS
+            </h3>
+
+            <div class="number">
+
+                {% if total_alerts is defined %}
+
+                    {{ total_alerts }}
+
+                {% else %}
+
+                    {{ alerts|length }}
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h3>
+                NEW ALERTS
+            </h3>
+
+            <div class="number">
+
+                {% if new_alerts is defined %}
+
+                    {{ new_alerts }}
+
+                {% else %}
+
+                    {{ alerts
+                        |selectattr("status", "equalto", "New")
+                        |list
+                        |length
+                    }}
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h3>
+                RESOLVED ALERTS
+            </h3>
+
+            <div class="number">
+
+                {% if resolved_alerts is defined %}
+
+                    {{ resolved_alerts }}
+
+                {% else %}
+
+                    {{ alerts
+                        |selectattr("status", "equalto", "Resolved")
+                        |list
+                        |length
+                    }}
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ALERT TABLE
+         ===================================================== -->
+
+    <div class="table-card">
+
+        {% if alerts %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Snapshot
+                        </th>
+
+                        <th>
+                            Confidence
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Detected At
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for alert in alerts %}
+
+                    <tr>
+
+                        <td>
+                            #{{ alert.id }}
+                        </td>
+
+
+                        <td>
+
+                            {% if alert.image_path %}
+
+                                {% set filename =
+                                    alert.image_path
+                                    |replace("\\", "/")
+                                    |replace("captured_images/", "")
+                                %}
+
+                                <a
+                                    href="{{ url_for(
+                                        'main.captured_image',
+                                        filename=filename
+                                    ) }}"
+                                    target="_blank"
+                                >
+
+                                    <img
+                                        class="snapshot"
+                                        src="{{ url_for(
+                                            'main.captured_image',
+                                            filename=filename
+                                        ) }}"
+                                        alt="Alert Snapshot"
+                                    >
+
+                                </a>
+
+                            {% else %}
+
+                                <div class="no-image">
+
+                                    No Snapshot
+
+                                </div>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="confidence">
+
+                            {% if alert.confidence is not none %}
+
+                                {{ "%.2f"|format(
+                                    alert.confidence * 100
+                                ) }}%
+
+                            {% else %}
+
+                                --
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if alert.status == "New" %}
+
+                                <span class="status new">
+                                    NEW
+                                </span>
+
+                            {% elif alert.status == "Resolved" %}
+
+                                <span class="status resolved">
+                                    RESOLVED
+                                </span>
+
+                            {% else %}
+
+                                <span class="status unknown">
+                                    {{ alert.status or "UNKNOWN" }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if alert.detected_at %}
+
+                                {{ alert.detected_at.strftime(
+                                    "%d-%m-%Y %I:%M:%S %p"
+                                ) }}
+
+                            {% else %}
+
+                                --
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if alert.status != "Resolved" %}
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'main.resolve_alert',
+                                        alert_id=alert.id
+                                    ) }}"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="resolve-button"
+                                    >
+                                        Resolve
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <span>
+                                    Completed
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        {% else %}
+
+            <div class="empty">
+
+                <h2>
+                    No security alerts yet
+                </h2>
+
+                <p>
+                    When SmartGuard detects a person,
+                    the captured incident will appear here.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

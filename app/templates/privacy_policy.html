@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="max-width: 900px; margin: 30px auto; padding: 20px;">
+    <div style="background: white; border-radius: 16px; padding: 35px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+        <h1 style="color: #1e3a8a; margin-top: 0;">SmartGuard Privacy Policy</h1>
+        <p style="color: #6b7280; font-size: 14px;">Last updated: October 2026</p>
+
+        <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;">
+
+        <h3 style="color: #1f2937;">1. Overview</h3>
+        <p style="color: #4b5563; line-height: 1.7;">
+            SmartGuard is an AI-powered home and premises surveillance security system. This Privacy Policy outlines how our application collects, uses, and safeguards information, specifically in relation to security alert notifications sent via WhatsApp and Email.
+        </p>
+
+        <h3 style="color: #1f2937;">2. Information We Collect</h3>
+        <p style="color: #4b5563; line-height: 1.7;">
+            • <strong>Emergency Contact Details:</strong> Phone numbers and email addresses added by the property owner to receive instant intrusion and emergency notifications.<br>
+            • <strong>Security Surveillance Snapshots:</strong> Captured camera frames recorded during motion, intruder, fire, or emergency detection events for evidence verification.
+        </p>
+
+        <h3 style="color: #1f2937;">3. How We Use Information</h3>
+        <p style="color: #4b5563; line-height: 1.7;">
+            Contact numbers are exclusively used to dispatch real-time emergency security alerts, fallback links, and snapshot notifications via the Meta WhatsApp Business Cloud API and configured SMTP email servers. We do not sell, rent, or distribute contact numbers to any third parties or advertisers.
+        </p>
+
+        <h3 style="color: #1f2937;">4. Data Security</h3>
+        <p style="color: #4b5563; line-height: 1.7;">
+            All communications with the Meta WhatsApp Cloud API are transmitted using encrypted HTTPS protocols. Camera streams and recordings remain strictly confidential on the user's localized installation.
+        </p>
+
+        <h3 style="color: #1f2937;">5. Contact & Inquiries</h3>
+        <p style="color: #4b5563; line-height: 1.7;">
+            If you have questions regarding data privacy or emergency notifications, contact the administrator directly through the SmartGuard Control Center.
+        </p>
+
+        <div style="margin-top: 30px;">
+            <a href="{{ url_for('main.dashboard') }}" style="color: #2563eb; text-decoration: none; font-weight: bold;">← Return to SmartGuard Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
